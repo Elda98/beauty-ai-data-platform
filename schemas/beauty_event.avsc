@@ -1,0 +1,53 @@
+{
+  "type": "record",
+  "name": "BeautyEvent",
+  "namespace": "com.beautyai.events",
+  "doc": "A single user interaction event on the beauty platform (skin analysis, product view, or recommendation feedback).",
+  "fields": [
+    { "name": "event_id", "type": "string", "doc": "UUID uniquely identifying this event." },
+    { "name": "user_id", "type": "string" },
+    {
+      "name": "event_type",
+      "type": {
+        "type": "enum",
+        "name": "EventType",
+        "symbols": ["skin_analysis", "product_view", "recommendation_feedback"]
+      }
+    },
+    {
+      "name": "skin_type",
+      "type": ["null", {
+        "type": "enum",
+        "name": "SkinType",
+        "symbols": ["oily", "dry", "combination", "normal", "sensitive"]
+      }],
+      "default": null
+    },
+    {
+      "name": "concern",
+      "type": ["null", {
+        "type": "enum",
+        "name": "SkinConcern",
+        "symbols": ["acne", "wrinkles", "dark_spots", "redness", "dryness", "large_pores"]
+      }],
+      "default": null
+    },
+    {
+      "name": "product_category",
+      "type": ["null", {
+        "type": "enum",
+        "name": "ProductCategory",
+        "symbols": ["moisturizer", "cleanser", "serum", "sunscreen", "toner", "mask"]
+      }],
+      "default": null
+    },
+    { "name": "product_id", "type": ["null", "string"], "default": null },
+    {
+      "name": "feedback_rating",
+      "type": ["null", "int"],
+      "default": null,
+      "doc": "1-5 rating, only present for recommendation_feedback events."
+    },
+    { "name": "timestamp", "type": "string", "doc": "ISO-8601 UTC timestamp." }
+  ]
+}

@@ -1,0 +1,26 @@
+python-dotenv==1.0.1
+pydantic==2.7.4
+
+# Kafka + schema validation
+confluent-kafka[avro]==2.4.0
+fastavro==1.9.4
+requests==2.32.3
+
+# Lakehouse
+pyspark==3.5.1
+delta-spark==3.2.0
+
+# RAG (chunking uses the LangChain text-splitters package; embeddings/vector
+# store/reranking are called directly against sentence-transformers/faiss)
+langchain-text-splitters>=0.3
+sentence-transformers>=3.0
+faiss-cpu>=1.8
+rank-bm25==0.2.2
+
+# Quality & lineage
+great-expectations==0.18.19
+openlineage-python>=1.15
+
+# Testing
+pytest==8.2.2
+pytest-mock==3.14.0
